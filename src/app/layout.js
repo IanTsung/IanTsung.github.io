@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 const SITE_URL = "https://iantsung.github.io";
-const TITLE = "Ian (Zhaoyan) Cong — Backend & AI Engineer";
+const TITLE = "Ian Cong — Backend & AI Engineer";
 const DESCRIPTION =
   "Ian Cong (Zhaoyan Cong) is a Canberra-based backend and AI engineer: serverless systems on AWS and LLM features in production. AWS Certified Solutions Architect – Professional.";
 
