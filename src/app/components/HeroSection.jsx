@@ -11,6 +11,11 @@ import { ArrowDownTrayIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import HeroVideo from "./HeroVideo";
 import { OPEN_CHAT_EVENT } from "./chat-client";
 
+const ROLES = [
+  { title: "Back End Developer", company: "Viva Leisure" },
+  { title: "AI Product Engineer", company: "Drinkinn AI" },
+];
+
 const CHAT_ENABLED = Boolean(process.env.NEXT_PUBLIC_CHAT_ENDPOINT);
 
 const HeroSection = () => {
@@ -86,22 +91,36 @@ const HeroSection = () => {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="apple-heading text-apple-text text-[40px] sm:text-6xl md:text-7xl lg:text-8xl"
         >
-          Serverless backends.
+          Serverless backends
           <br />
           <span className="bg-gradient-to-b from-apple-text to-apple-text/60 bg-clip-text text-transparent">
-            AI in production.
+            AI in production
           </span>
         </motion.h1>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-lg md:text-xl lg:text-2xl text-apple-dim max-w-2xl mx-auto leading-snug"
+          className="mt-8 flex flex-col items-center gap-4"
         >
-          Back End Developer at Viva Leisure and AI Product Engineer at
-          Drinkinn AI. AWS Certified Solutions Architect – Professional.
-        </motion.p>
+          <ul className="flex flex-col sm:flex-row items-center sm:divide-x divide-apple-line gap-2 sm:gap-0">
+            {ROLES.map((r) => (
+              <li key={r.company} className="sm:px-6 text-center">
+                <span className="block text-lg md:text-xl text-apple-text font-medium">
+                  {r.title}
+                </span>
+                <span className="block text-sm md:text-base text-apple-dim">
+                  {r.company}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <span className="inline-flex items-center gap-2 rounded-full border border-apple-line bg-apple-tint-b px-4 py-1.5 text-xs md:text-sm text-apple-dim">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-apple-blue" />
+            AWS Certified Solutions Architect – Professional
+          </span>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
