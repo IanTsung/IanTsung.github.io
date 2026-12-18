@@ -35,7 +35,7 @@ const AboutSection = () => {
           transition={{ duration: 0.9, delay: 0.15 }}
           className="text-center text-lg md:text-xl text-apple-dim max-w-3xl mx-auto"
         >
-          I build serverless backends on AWS and take LLM features from
+          I&apos;m Ian (Zhaoyan) Cong. I build serverless backends on AWS and take LLM features from
           prototype to production — routing, caching, evaluation and guardrails
           included. I care about product craft, scalability and code that ages
           well.
