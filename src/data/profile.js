@@ -20,26 +20,47 @@ export const experiences = [
     company: "Viva Leisure",
     companyIcon: "/work/viva_leisure.jpg",
     duration: "Oct 2024 — Present",
+    type: "Full-time",
     description:
-      "Serverless backend engineering with AWS CDK and TypeScript. Building the platform behind Australia's fastest-growing health clubs.",
-    skills: ["AWS CDK", "TypeScript", "Serverless", "DynamoDB"],
+      "Serverless backend engineering on AWS for Australia's fastest-growing health club group, plus an in-house enterprise AI agent.",
+    highlights: [
+      "Built an enterprise AI agent on a self-hosted open-source LLM, keeping business data on internal infrastructure.",
+      "LLM router with deterministic code paths: 2×+ benchmark accuracy, median latency ~33s → ~20s.",
+      "Own membership and class booking end to end: DynamoDB schema, Lambda / API Gateway APIs, staff, member and mobile flows.",
+      "Halved per-question latency with prefix KV caching and cache-friendly prompt ordering.",
+      "30+ read-only MCP tools behind a permission-filtered catalogue, with tool output treated as untrusted.",
+      "Outbound webhooks and CDC pipelines to analytics with idempotent retries and field-level PII redaction.",
+    ],
+    skills: ["AWS CDK", "TypeScript", "Lambda", "DynamoDB", "LLMs", "MCP"],
   },
   {
     title: "AI Product Engineer",
     company: "Drinkinn AI",
     companyIcon: "/work/drinkinn.png",
     duration: "Aug 2026 — Present",
+    type: "Freelance",
     description:
-      "AI features for a beverage-tracking app: multi-image ingredient recognition (OCR + vision-language model) and a cost-bounded LLM product-classification pipeline.",
-    skills: ["LLMs", "OCR", "Redis", "React Native"],
+      "AI features for a beverage-tracking app, from vision models to cost-bounded LLM pipelines.",
+    highlights: [
+      "Shipped AI avatar generation: image generation, green-screen matting, vision pre-check, background jobs and per-user quotas.",
+      "Multi-image ingredient recognition: parallel OCR on labels plus a vision-language model reading nutrition panels.",
+      "LLM product classification for daily-synced JD and Taobao catalogues, with a content-versioned cache, daily model-call caps and Redis rate limiting.",
+      "Offline model comparison on ~250 hand-labelled products.",
+    ],
+    skills: ["LLMs", "Vision models", "OCR", "Redis", "React Native"],
   },
   {
     title: "Full Stack Developer",
     company: "Qixin Co Pty Ltd",
     companyIcon: "/work/qixin.png",
     duration: "Sep 2024 — Oct 2024",
+    type: "Part-time",
     description:
-      "Led both backend and frontend development with React, Express.js and Firebase.",
+      "Backend and frontend for a real estate platform MVP with React, Express.js and Firebase.",
+    highlights: [
+      "Delivered a working MVP in under 4 weeks to speed up product testing and feedback.",
+      "Designed the backend architecture with Express.js and Firebase.",
+    ],
     skills: ["React", "Express.js", "Firebase", "Redux"],
   },
   {
@@ -47,9 +68,28 @@ export const experiences = [
     company: "Mandala Partners",
     companyIcon: "/work/mandala_partners.jpg",
     duration: "Feb 2024 — Jun 2024",
+    type: "Part-time",
     description:
-      "Built a zero-shot learning tool for economic analysis of corporate documents on AWS SageMaker.",
+      "Built a zero-shot learning tool for qualitative economic analysis of corporate documents on AWS SageMaker.",
+    highlights: [
+      "Cut analysis time by 70% with a zero-shot NLP pipeline on AWS SageMaker.",
+      "Validated at 72% accuracy on documents from multiple stock markets.",
+    ],
     skills: ["AWS SageMaker", "Python", "NLP", "Zero-shot Learning"],
+  },
+  {
+    title: "Trade & Climate Policy Consultant",
+    company: "World Bank Group",
+    companyIcon: null,
+    duration: "Mar 2022 — Jun 2023",
+    type: "Part-time · Remote",
+    description:
+      "Python and PostgreSQL data work behind climate-related trade data for G20 policy briefings.",
+    highlights: [
+      "Managed and queried trade data with Python and PostgreSQL.",
+      "Delivered climate-related trade data for G20 countries, used in stakeholder policy briefings, within 4 months.",
+    ],
+    skills: ["Python", "PostgreSQL", "Data"],
   },
 ];
 
@@ -63,28 +103,16 @@ export const techStack = {
     { title: "Expo", color: "#4630EB", icon: "expo-original" },
     { title: "Redux", color: "#764ABC", icon: "redux-original" },
     { title: "Tailwind", color: "#06B6D4", icon: "tailwindcss-original" },
-    { title: "SASS", color: "#CC6699", icon: "sass-original" },
-    { title: "Flutter", color: "#02569B", icon: "flutter-plain" },
-    { title: "Phoenix", color: "#FD4F00", icon: "phoenix-plain" },
   ],
   Backend: [
     { title: "Node.JS", color: "#339933", icon: "nodejs-plain-wordmark" },
     { title: "Express", color: "#CCCCCC", icon: "express-original" },
     { title: "Python", color: "#3776AB", icon: "python-plain" },
     { title: "FastAPI", color: "#009688", icon: "fastapi-plain" },
-    { title: "SQLAlchemy", color: "#D71F00", icon: "sqlalchemy-plain" },
-    { title: "Django", color: "#44B78B", icon: "django-plain" },
-    { title: "ASP.NET", color: "#8A63FF", icon: "dotnetcore-plain" },
     { title: "GraphQL", color: "#E10098", icon: "graphql-plain" },
-    { title: "Dart", color: "#0175C2", icon: "dart-plain" },
-    { title: "Rust", color: "#F74C00", icon: "rust-original" },
-    { title: "Golang", color: "#00ADD8", icon: "go-original-wordmark" },
-    { title: "Elixir", color: "#8B5CF6", icon: "elixir-plain" },
   ],
   Cloud: [
     { title: "AWS", color: "#FF9900", icon: "amazonwebservices-plain-wordmark" },
-    { title: "Azure", color: "#0089D6", icon: "azure-plain" },
-    { title: "GCP", color: "#4285F4", icon: "googlecloud-plain" },
   ],
   Database: [
     { title: "MongoDB", color: "#47A248", icon: "mongodb-plain" },
@@ -103,11 +131,12 @@ export const techStack = {
 // strictly true — the twin is told to never go beyond what's written here.
 export const twinNotes = {
   name: "Ian Cong",
-  headline: "Full-stack software engineer based in Australia",
+  headline: "Backend and AI engineer based in Canberra, Australia",
   summary:
-    "A full-stack engineer who cares about product craft, scalability, and code that ages well — whether it's a serverless backend, a React interface, or the seams in between.",
+    "A backend and AI engineer who builds serverless systems on AWS and ships LLM features to production, and cares about product craft, scalability and code that ages well.",
   careerStart: 2022,
   github: "https://github.com/IanTsung",
   contact: "Use the contact form at the bottom of this site, or email zhaoyan.ian.cong@gmail.com.",
   languages: ["English", "Mandarin Chinese"],
+  awards: ["Kate North Prize, Australian National University (2018)"],
 };

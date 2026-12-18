@@ -1,51 +1,23 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import dynamic from "next/dynamic";
 
 const AnimatedNumbers = dynamic(() => import("react-animated-numbers"), {
   ssr: false,
 });
 
-const years = new Date().getFullYear() - 2022;
+import { twinNotes } from "../../data/profile";
 
-const initialAchievementsList = [
-  { metric: "Years of Experience", value: years, postfix: "+" },
-  { metric: "Projects Completed", value: 16, postfix: "+" },
-  { metric: "Awards Earned", value: 5 },
+const years = new Date().getFullYear() - twinNotes.careerStart;
+
+// Every figure here must be backed by the experience entries in profile.js.
+const achievementsList = [
+  { metric: "Years in software & data", value: years, postfix: "+" },
+  { metric: "Agent accuracy from LLM routing", value: 2, postfix: "×" },
+  { metric: "MCP tools in production", value: 30, postfix: "+" },
 ];
 
-const getGitHubRepos = async (username) => {
-  const url = `https://api.github.com/users/${username}`;
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Network response was not ok");
-    const data = await response.json();
-    return data.public_repos;
-  } catch (error) {
-    console.error("There was a problem with the fetch operation:", error);
-    return null;
-  }
-};
-
 const AchievementsSection = () => {
-  const [achievementsList, setAchievementsList] = useState(
-    initialAchievementsList
-  );
-
-  useEffect(() => {
-    const fetchGitHubRepos = async () => {
-      const repoCount = await getGitHubRepos("IanTsung");
-      if (repoCount !== null) {
-        setAchievementsList((prev) =>
-          prev.map((a) =>
-            a.metric === "Projects Completed" ? { ...a, value: repoCount } : a
-          )
-        );
-      }
-    };
-    fetchGitHubRepos();
-  }, []);
-
   return (
     <div className="mt-24 md:mt-32 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 border-t border-apple-line pt-16">
       {achievementsList.map((a, index) => (

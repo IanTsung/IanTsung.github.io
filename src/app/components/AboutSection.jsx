@@ -25,9 +25,9 @@ const AboutSection = () => {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="apple-heading text-center text-4xl md:text-5xl lg:text-6xl mb-6"
         >
-          Building for the web
+          Systems that scale
           <br />
-          <span className="text-apple-dim">Front to back</span>
+          <span className="text-apple-dim">AI that ships</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -35,9 +35,10 @@ const AboutSection = () => {
           transition={{ duration: 0.9, delay: 0.15 }}
           className="text-center text-lg md:text-xl text-apple-dim max-w-3xl mx-auto"
         >
-          I&apos;m a full-stack engineer who cares about product craft,
-          scalability, and code that ages well — whether it&apos;s a serverless
-          backend, a React interface, or the seams in between.
+          I build serverless backends on AWS and take LLM features from
+          prototype to production — routing, caching, evaluation and guardrails
+          included. I care about product craft, scalability and code that ages
+          well.
         </motion.p>
 
         <div className="grid md:grid-cols-2 gap-6 mt-20 max-w-4xl mx-auto">

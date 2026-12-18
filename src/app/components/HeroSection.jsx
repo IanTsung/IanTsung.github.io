@@ -9,6 +9,9 @@ import {
 } from "framer-motion";
 import { ArrowDownTrayIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import HeroVideo from "./HeroVideo";
+import { OPEN_CHAT_EVENT } from "./chat-client";
+
+const CHAT_ENABLED = Boolean(process.env.NEXT_PUBLIC_CHAT_ENDPOINT);
 
 const HeroSection = () => {
   const { scrollY } = useScroll();
@@ -68,16 +71,25 @@ const HeroSection = () => {
       />
 
       <div className="force-light-palette relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-24 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="apple-eyebrow mb-5"
+        >
+          Ian Cong · Canberra, Australia
+        </motion.p>
+
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="apple-heading text-apple-text text-[44px] sm:text-6xl md:text-7xl lg:text-8xl"
+          className="apple-heading text-apple-text text-[40px] sm:text-6xl md:text-7xl lg:text-8xl"
         >
-          Software
+          Serverless backends.
           <br />
           <span className="bg-gradient-to-b from-apple-text to-apple-text/60 bg-clip-text text-transparent">
-            Redefined
+            AI in production.
           </span>
         </motion.h1>
 
@@ -87,8 +99,8 @@ const HeroSection = () => {
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 text-lg md:text-xl lg:text-2xl text-apple-dim max-w-2xl mx-auto leading-snug"
         >
-          Full-stack engineer crafting clean, scalable systems.
-          Currently building serverless products at Viva Leisure.
+          Back End Developer at Viva Leisure and AI Product Engineer at
+          Drinkinn AI. AWS Certified Solutions Architect – Professional.
         </motion.p>
 
         <motion.div
@@ -120,6 +132,19 @@ const HeroSection = () => {
             <ArrowDownTrayIcon className="w-4 h-4" />
           </a>
         </motion.div>
+
+        {CHAT_ENABLED && (
+          <motion.button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_CHAT_EVENT))}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 0.5 }}
+            className="mt-6 text-sm md:text-base text-apple-dim hover:text-apple-text transition-colors"
+          >
+            Questions? Ask my AI twin <span aria-hidden="true">→</span>
+          </motion.button>
+        )}
       </div>
 
       {/* Scroll hint — sits outside the force-light-palette scope so its

@@ -15,6 +15,14 @@ describe("buildProfileContext", () => {
     }
   });
 
+  it("includes experience highlights and awards", () => {
+    const ctx = buildProfileContext();
+    for (const e of experiences) {
+      for (const h of e.highlights ?? []) expect(ctx).toContain(`- ${h}`);
+    }
+    expect(ctx).toContain("## Awards");
+  });
+
   it("lists tech stack titles without UI-only fields", () => {
     const ctx = buildProfileContext();
     for (const items of Object.values(techStack)) {

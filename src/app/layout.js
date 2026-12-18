@@ -8,10 +8,30 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const SITE_URL = "https://iantsung.github.io";
+const TITLE = "Ian Cong — Backend & AI Engineer";
+const DESCRIPTION =
+  "Ian Cong is a Canberra-based backend and AI engineer: serverless systems on AWS and LLM features in production. AWS Certified Solutions Architect – Professional.";
+
 export const metadata = {
-  title: "Ian Cong — Software. Redefined.",
-  description:
-    "Ian Cong — Full-stack software engineer. Personal portfolio, work, and contact.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: "Ian Cong",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/videos/hero-poster.jpg", alt: "Ian Cong — portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/videos/hero-poster.jpg"],
+  },
 };
 
 const themeInitScript = `
@@ -32,19 +52,14 @@ export default function RootLayout({ children }) {
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {/* Hint browsers to fetch hero assets ASAP, so the video (or poster)
-            appears without the black/white gap on first load. */}
+        {/* Preload only the poster: it paints first and hides the gap before
+            the video starts. Preloading the 5 MB video slowed first paint,
+            especially on mobile. */}
         <link
           rel="preload"
           as="image"
           href="/videos/hero-poster.jpg"
           fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="video"
-          href="/videos/hero-background.mp4"
-          type="video/mp4"
         />
       </head>
       <body className={inter.className}>

@@ -10,7 +10,7 @@ const projectsData = [
     title: "Club Lime",
     gitUrl: "https://www.clublime.com.au/",
     description:
-      "Viva Leisure's 24/7 gym brand. Backend work on the platform behind it.",
+      "Viva Leisure's 24/7 gym brand. I own membership and class booking on its serverless AWS platform (Lambda, API Gateway, DynamoDB).",
     image: "/images/projects/clublime.jpg",
     tag: ["All", "Web"],
   },
@@ -19,7 +19,7 @@ const projectsData = [
     title: "Zoo Fit",
     gitUrl: "https://zoo.fit/",
     description:
-      "Viva Leisure's value gym brand. Backend work on the platform behind it.",
+      "Viva Leisure's value gym brand, on the same platform: membership lifecycle, staff CRM tools and PII-safe pipelines to analytics.",
     image: "/images/projects/zoo-fit.jpg",
     tag: ["All", "Web"],
   },
@@ -28,7 +28,7 @@ const projectsData = [
     title: "Drinkinn AI",
     gitUrl: "https://www.drinkinnai.com",
     description:
-      "AI beverage-tracking app: snap a drink, get ingredients and nutrition.",
+      "AI beverage-tracking app. I built avatar generation, OCR + vision-model ingredient recognition and a cost-capped LLM classifier.",
     image: "/images/projects/drinkinn.jpg",
     tag: ["All", "Mobile"],
   },
@@ -37,7 +37,7 @@ const projectsData = [
     title: "Qixin Web App",
     gitUrl: "https://qixin.com.au/",
     description:
-      "A real estate platform for building your dream home or collaborating with experts.",
+      "Real estate platform. I delivered the React + Express + Firebase MVP in under 4 weeks.",
     image: "/images/projects/Qixin.png",
     tag: ["All", "Web", "Mobile"],
   },

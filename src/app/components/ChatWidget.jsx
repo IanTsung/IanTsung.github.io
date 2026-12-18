@@ -12,6 +12,7 @@ import {
   readTextStream,
   toApiMessages,
   validateInput,
+  OPEN_CHAT_EVENT,
 } from "./chat-client";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CHAT_ENDPOINT;
@@ -31,6 +32,13 @@ const ChatWidget = () => {
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open]);
+
+  // Other parts of the page (e.g. the hero) open the chat via this event.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, []);
 
   // Feature is off until the Worker endpoint is configured for this build.
   if (!ENDPOINT) return null;
