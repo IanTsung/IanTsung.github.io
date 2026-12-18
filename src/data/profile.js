@@ -80,7 +80,7 @@ export const experiences = [
   {
     title: "Trade & Climate Policy Consultant",
     company: "World Bank Group",
-    companyIcon: null,
+    companyIcon: "/work/world_bank.png",
     duration: "Mar 2022 — Jun 2023",
     type: "Part-time · Remote",
     description:
