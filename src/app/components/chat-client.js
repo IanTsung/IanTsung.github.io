@@ -53,3 +53,6 @@ export async function readTextStream(response, onChunk) {
   const tail = decoder.decode();
   if (tail) onChunk(tail);
 }
+
+// Window event that opens the chat widget from anywhere on the page.
+export const OPEN_CHAT_EVENT = "open-ai-twin";

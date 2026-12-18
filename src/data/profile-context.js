@@ -33,8 +33,9 @@ export function buildProfileContext(data = {
 
   for (const e of data.experiences) {
     lines.push(
-      `### ${e.title} — ${e.company} (${e.duration})`,
+      `### ${e.title} — ${e.company} (${e.duration}${e.type ? `, ${e.type}` : ""})`,
       e.description,
+      ...(e.highlights ?? []).map((h) => `- ${h}`),
       `Skills: ${e.skills.join(", ")}`,
       ""
     );
@@ -49,6 +50,11 @@ export function buildProfileContext(data = {
   );
   for (const c of data.certifications) {
     lines.push(`- ${c.title} — ${c.level} (${c.issuer})`);
+  }
+
+  if (n.awards?.length) {
+    lines.push("", "## Awards");
+    for (const a of n.awards) lines.push(`- ${a}`);
   }
 
   lines.push("", "## Tech stack");

@@ -7,7 +7,7 @@ const Footer = () => {
         <span className="font-zolasixx text-lg tracking-wider text-apple-text">
           IAN
         </span>
-        <p>Copyright © {new Date().getFullYear()} Ian Cong. All rights reserved.</p>
+        <p>Copyright © {new Date().getFullYear()} Ian (Zhaoyan) Cong. All rights reserved.</p>
       </div>
     </footer>
   );
