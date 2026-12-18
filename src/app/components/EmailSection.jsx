@@ -1,4 +1,5 @@
 "use client";
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import React, { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
@@ -139,6 +140,11 @@ const EmailSection = () => {
               chat. Drop me a note — I&apos;ll do my best to reply promptly.
             </p>
             <div className="mt-8 flex items-center gap-5">
+              <span className="inline-flex items-center gap-1.5 text-sm text-apple-dim">
+                <MapPinIcon className="w-4 h-4" aria-hidden="true" />
+                Canberra, Australia
+              </span>
+              <span aria-hidden="true" className="h-4 w-px bg-apple-line" />
               <Link
                 target="_blank"
                 rel="noopener noreferrer"
